@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACC Chatbot</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f4f8;
+            color: #102a43;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        header {
+            background-color: #013ca6; /* ACC Blue */
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        #quick-prompts {
+            display: flex;
+            gap: 8px;
+            padding: 10px 16px;
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto;
+            box-sizing: border-box;
+            overflow-x: auto;
+        }
+        .chip {
+            background: #d9e2ec;
+            color: #102a43;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .chip:hover {
+            background: #bcccdc;
+        }
+        #chat {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .msg {
+            padding: 12px 14px;
+            border-radius: 12px;
+            max-width: 80%;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+        .user {
+            background-color: #013ca6;
+            color: white;
+            align-self: flex-end;
+        }
+        .ai {
+            background-color: white;
+            color: #102a43;
+            align-self: flex-start;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        }
+        #input-bar {
+            display: flex;
+            gap: 8px;
+            padding: 12px;
+            background: white;
+            border-top: 1px solid #d9e2ec;
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #bcccdc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        button#send-btn {
+            background-color: #013ca6;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        button#send-btn:hover {
+            background-color: #002975;
+        }
+    </style>
+</head>
+<body>
+
+    <header>ACC Sports Chatbot</header>
+
+    <div id="quick-prompts">
+        <button class="chip" onclick="askQuick('Who are the teams in the ACC?')">ACC Teams</button>
+        <button class="chip" onclick="askQuick('When was the ACC founded?')">ACC History</button>
+        <button class="chip" onclick="askQuick('Where is ACC headquarters?')">Headquarters</button>
+    </div>
+
+    <div id="chat">
+        <div class="msg ai">Welcome to the ACC Chatbot! Ask me about ACC schools, history, or tap a topic above.</div>
+    </div>
+
+    <div id="input-bar">
+        <input id="prompt" type="text" placeholder="Ask about the ACC..." onkeydown="if(event.key==='Enter') sendMessage()">
+        <button id="send-btn" onclick="sendMessage()">Send</button>
+    </div>
+
+    <script>
+        function addMessage(text, sender) {
+            const chat = document.getElementById('chat');
+            const div = document.createElement('div');
+            div.className = `msg ${sender}`;
+            div.textContent = text;
+            chat.appendChild(div);
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        function askQuick(question) {
+            document.getElementById('prompt').value = question;
+            sendMessage();
+        }
+
+        function getACCResponse(query) {
+            const q = query.toLowerCase();
+            if (q.includes('team') || q.includes('school') || q.includes('member')) {
+                return "The ACC has 18 member schools (17 for football): Boston College, Cal, Clemson, Duke, Florida State, Georgia Tech, Louisville, Miami, North Carolina, NC State, Notre Dame (non-football), Pitt, SMU, Stanford, Syracuse, Virginia, Virginia Tech, and Wake Forest.";
+            }
+            if (q.includes('founded') || q.includes('history') || q.includes('start')) {
+                return "The Atlantic Coast Conference was founded on May 8, 1953, in Greensboro, North Carolina.";
+            }
+            if (q.includes('headquarters') || q.includes('hq') || q.includes('located')) {
+                return "The ACC headquarters is located in Charlotte, North Carolina.";
+            }
+            return "I'm currently running in offline demo mode! Try asking about ACC teams, history, or headquarters—or connect an AI API later to answer live ACC stats and news.";
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('prompt');
+            const text = input.value.trim();
+            if (!text) return;
+
+            addMessage(text, 'user');
+            input.value = '';
+
+            setTimeout(() => {
+                const reply = getACCResponse(text);
+                addMessage(reply, 'ai');
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>
